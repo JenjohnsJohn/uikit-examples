@@ -1,0 +1,13 @@
+name: Checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          swift test
+          xcodebuild -scheme UikitExamples -destination "generic/platform=iOS Simulator" build CODE_SIGNING_ALLOWED=NO
